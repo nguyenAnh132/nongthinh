@@ -1,0 +1,371 @@
+{
+  "format": "nongthinh.catalog.demo-plan",
+  "version": 1,
+  "sourceRevision": "b878e67bc6ba14f3f9e438cd47ed190b976a3145",
+  "mode": "OFFLINE_ONLY",
+  "liveWritesPerformed": false,
+  "brands": [
+    {
+      "key": "demo-mam-lua",
+      "displayName": "Mầm Lúa — thương hiệu mẫu",
+      "description": "Thương hiệu hư cấu để kiểm thử khu vực dụng cụ trồng trọt. Không phải doanh nghiệp hay nhà cung cấp đã được xác minh.",
+      "state": "CONCEPT_ONLY",
+      "missingVerifiedFields": [
+        "authorizedUserId",
+        "phone",
+        "representativeName",
+        "representativePhone",
+        "representativeEmail"
+      ]
+    },
+    {
+      "key": "demo-nhip-dong",
+      "displayName": "Nhịp Đồng — thương hiệu mẫu",
+      "description": "Thương hiệu hư cấu để kiểm thử khu vực ghi chép và phân loại mẫu. Không có tồn kho hay thông tin giao dịch.",
+      "state": "CONCEPT_ONLY",
+      "missingVerifiedFields": [
+        "authorizedUserId",
+        "phone",
+        "representativeName",
+        "representativePhone",
+        "representativeEmail"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "key": "demo-dung-cu",
+      "request": {
+        "parentId": null,
+        "name": "Dụng cụ nông nghiệp — mẫu",
+        "slug": "nt-demo-dung-cu-v1",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "displayOrder": 900
+      }
+    },
+    {
+      "key": "demo-ghi-chep",
+      "request": {
+        "parentId": null,
+        "name": "Ghi chép và phân loại — mẫu",
+        "slug": "nt-demo-ghi-chep-v1",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "displayOrder": 901
+      }
+    }
+  ],
+  "products": [
+    {
+      "key": "khay-phan-loai",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Khay phân loại hạt — dữ liệu mẫu",
+        "slug": "nt-demo-khay-phan-loai-v1",
+        "sku": "NT-DEMO-001",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nMẫu mô tả khay để bố trí các nhóm hạt riêng khi quan sát.",
+        "ingredients": null,
+        "usageInstruction": "Đặt từng nhóm riêng và gắn nhãn để tránh nhầm. Không dùng làm căn cứ kiểm định giống.",
+        "dosageInstruction": null,
+        "safetyInstruction": "Không thay thế hướng dẫn an toàn của sản phẩm thực tế.",
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "bay-trong-cay",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Bay trồng cây cầm tay — dữ liệu mẫu",
+        "slug": "nt-demo-bay-trong-cay-v1",
+        "sku": "NT-DEMO-002",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nMẫu dụng cụ cầm tay dùng mô phỏng danh mục chăm sóc cây.",
+        "ingredients": null,
+        "usageInstruction": "Đọc hướng dẫn của nhà sản xuất thực tế trước khi sử dụng; tránh để trẻ em tự thao tác.",
+        "dosageInstruction": null,
+        "safetyInstruction": "Không thay thế hướng dẫn an toàn của sản phẩm thực tế.",
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "hop-dung-mau",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Hộp đựng mẫu có nhãn — dữ liệu mẫu",
+        "slug": "nt-demo-hop-dung-mau-v1",
+        "sku": "NT-DEMO-003",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nMẫu hộp tách riêng các mẫu phục vụ ghi nhận hiện trường.",
+        "ingredients": null,
+        "usageInstruction": "Ghi ngày và nguồn mẫu ở nhãn. Mẫu này không chứng nhận tiêu chuẩn bảo quản hoặc vận chuyển.",
+        "dosageInstruction": null,
+        "safetyInstruction": "Không thay thế hướng dẫn an toàn của sản phẩm thực tế.",
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "hộp",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "so-nhat-ky",
+      "brandRef": "demo-nhip-dong",
+      "categoryRef": "demo-ghi-chep",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Sổ nhật ký đồng ruộng — dữ liệu mẫu",
+        "slug": "nt-demo-so-nhat-ky-v1",
+        "sku": "NT-DEMO-004",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nMẫu sổ ghi ngày quan sát, hiện trạng và công việc đã làm.",
+        "ingredients": null,
+        "usageInstruction": "Ghi thông tin thực tế; không xem các trang ví dụ là khuyến cáo canh tác.",
+        "dosageInstruction": null,
+        "safetyInstruction": "Không thay thế hướng dẫn an toàn của sản phẩm thực tế.",
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "quyển",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "the-danh-dau",
+      "brandRef": "demo-nhip-dong",
+      "categoryRef": "demo-ghi-chep",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Thẻ đánh dấu luống — dữ liệu mẫu",
+        "slug": "nt-demo-the-danh-dau-v1",
+        "sku": "NT-DEMO-005",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nMẫu thẻ hỗ trợ phân biệt các luống trong màn hình danh mục.",
+        "ingredients": null,
+        "usageInstruction": "Viết ký hiệu dễ đọc và đối chiếu với sổ theo dõi. Không nhập thông tin cá nhân lên nhãn công khai.",
+        "dosageInstruction": null,
+        "safetyInstruction": "Không thay thế hướng dẫn an toàn của sản phẩm thực tế.",
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "bộ",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "bang-ke-mau",
+      "brandRef": "demo-nhip-dong",
+      "categoryRef": "demo-ghi-chep",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Bảng kê mẫu ngoài đồng — dữ liệu mẫu",
+        "slug": "nt-demo-bang-ke-mau-v1",
+        "sku": "NT-DEMO-006",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nMẫu bảng ghi mã mẫu, thời điểm thu thập và ghi chú quan sát.",
+        "ingredients": null,
+        "usageInstruction": "Chỉ điền số liệu đã quan sát; không dùng nội dung ví dụ làm kết quả chẩn đoán.",
+        "dosageInstruction": null,
+        "safetyInstruction": "Không thay thế hướng dẫn an toàn của sản phẩm thực tế.",
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "tờ",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "tam-nen-chup-anh",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Tấm nền chụp ảnh ngoài đồng — dữ liệu mẫu",
+        "slug": "nt-demo-tam-nen-chup-anh-v1",
+        "sku": "NT-DEMO-007",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nTấm nền trơn để ảnh chụp mẫu dễ quan sát hơn.",
+        "ingredients": null,
+        "usageInstruction": null,
+        "dosageInstruction": null,
+        "safetyInstruction": null,
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "the-thuoc-ty-le",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Thẻ thước tỷ lệ ảnh — dữ liệu mẫu",
+        "slug": "nt-demo-the-thuoc-ty-le-v1",
+        "sku": "NT-DEMO-008",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nThẻ có vạch đo để đặt cạnh vật thể khi cần ghi kích thước trong ảnh.",
+        "ingredients": null,
+        "usageInstruction": null,
+        "dosageInstruction": null,
+        "safetyInstruction": null,
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "kep-giay-ghi-chu",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Kẹp giấy ghi chú ngoài đồng — dữ liệu mẫu",
+        "slug": "nt-demo-kep-giay-ghi-chu-v1",
+        "sku": "NT-DEMO-009",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nKẹp giữ phiếu ghi quan sát trên bảng viết, dễ thay tờ khi cần.",
+        "ingredients": null,
+        "usageInstruction": null,
+        "dosageInstruction": null,
+        "safetyInstruction": null,
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "hop-phan-ngan-nhan",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Hộp phân ngăn đựng nhãn — dữ liệu mẫu",
+        "slug": "nt-demo-hop-phan-ngan-nhan-v1",
+        "sku": "NT-DEMO-010",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nHộp để chia thẻ nhãn và dụng cụ ghi chép theo từng nhóm.",
+        "ingredients": null,
+        "usageInstruction": null,
+        "dosageInstruction": null,
+        "safetyInstruction": null,
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "bang-trang-ghi-ma",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Bảng trắng ghi mã ảnh — dữ liệu mẫu",
+        "slug": "nt-demo-bang-trang-ghi-ma-v1",
+        "sku": "NT-DEMO-011",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nBảng viết xóa được để ghi mã lượt chụp và ngày quan sát.",
+        "ingredients": null,
+        "usageInstruction": null,
+        "dosageInstruction": null,
+        "safetyInstruction": null,
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    },
+    {
+      "key": "day-danh-dau-vi-tri",
+      "brandRef": "demo-mam-lua",
+      "categoryRef": "demo-dung-cu",
+      "expectedServerStatus": "DRAFT",
+      "requestTemplate": {
+        "name": "Dây đánh dấu vị trí quan sát — dữ liệu mẫu",
+        "slug": "nt-demo-day-danh-dau-vi-tri-v1",
+        "sku": "NT-DEMO-012",
+        "registrationNumber": null,
+        "manufacturerName": null,
+        "originCountry": null,
+        "shortDescription": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "description": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.\n\nDây màu để đánh dấu điểm quan sát theo sơ đồ nội bộ.",
+        "ingredients": null,
+        "usageInstruction": null,
+        "dosageInstruction": null,
+        "safetyInstruction": null,
+        "storageInstruction": null,
+        "warning": "DỮ LIỆU MẪU — Không phải hàng đang bán; không nhận đặt hàng. Nội dung chỉ dùng kiểm thử giao diện.",
+        "form": null,
+        "unit": "cái",
+        "packageSpecification": null,
+        "purchaseUrl": null
+      }
+    }
+  ]
+}

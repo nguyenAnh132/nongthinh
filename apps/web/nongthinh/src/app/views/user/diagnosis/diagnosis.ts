@@ -4,6 +4,7 @@ import { CommonModule, DatePipe } from '@angular/common';
 import {
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
   OnDestroy,
@@ -12,7 +13,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { finalize, forkJoin, map, switchMap, throwError } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { distinctUntilChanged, filter, finalize, forkJoin, map, switchMap, takeUntil, throwError } from 'rxjs';
 import {
   AgriCatalogApiService,
   CropTypeView,
@@ -26,7 +28,7 @@ import {
   HistorySummary,
 } from '../../../core/api/diagnosis-api.service';
 import { FileApiService, FileView } from '../../../core/api/file-api.service';
-import { apiErrorMessage, unwrapApiResult } from '../../../core/models/api-response';
+import { apiErrorCode, apiErrorMessage, unwrapApiResult } from '../../../core/models/api-response';
 import { ToastService } from '../../../shared/toast/toast.service';
 import { RecommendedProducts } from './recommended-products';
 
@@ -47,6 +49,7 @@ export class FarmerDiagnosis implements OnDestroy {
   private static readonly MAX_FILES = 5;
 
   private readonly formBuilder = inject(FormBuilder);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly catalogApi = inject(AgriCatalogApiService);
   private readonly fileApi = inject(FileApiService);
   private readonly diagnosisApi = inject(DiagnosisApiService);
@@ -94,6 +97,14 @@ export class FarmerDiagnosis implements OnDestroy {
   diseaseDetailError = '';
 
   constructor() {
+    this.scanForm.controls.cropTypeId.valueChanges
+      .pipe(distinctUntilChanged(), takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.clearCurrentResult();
+        this.scanError = '';
+        this.closeDiseaseDetail();
+        this.changeDetectorRef.markForCheck();
+      });
     afterNextRender(() => {
       this.loadCropTypes();
       this.loadHistory();
@@ -130,7 +141,7 @@ export class FarmerDiagnosis implements OnDestroy {
     const input = event.target as HTMLInputElement;
     const files = Array.from(input.files ?? []);
     input.value = '';
-    if (!files.length) return;
+    if (this.scanning || !files.length) return;
 
     const accepted: LocalPreview[] = [];
     let firstError = '';
@@ -155,7 +166,8 @@ export class FarmerDiagnosis implements OnDestroy {
     }
 
     this.previews = [...this.previews, ...accepted];
-    this.result = null;
+    this.clearCurrentResult();
+    this.scanError = '';
     this.historyDetail = null;
     this.historyDetailError = '';
     this.selectedHistoryId = null;
@@ -169,13 +181,15 @@ export class FarmerDiagnosis implements OnDestroy {
     if (!preview || this.scanning) return;
     URL.revokeObjectURL(preview.url);
     this.previews = this.previews.filter((_, candidateIndex) => candidateIndex !== index);
-    this.result = null;
+    this.clearCurrentResult();
+    this.scanError = '';
   }
 
   clearSelectedFiles(): void {
     if (this.scanning) return;
     this.clearPreviews();
-    this.result = null;
+    this.clearCurrentResult();
+    this.scanError = '';
     this.historyDetail = null;
     this.historyDetailError = '';
     this.selectedHistoryId = null;
@@ -183,6 +197,7 @@ export class FarmerDiagnosis implements OnDestroy {
   }
 
   scan(): void {
+    if (this.scanning) return;
     this.scanError = '';
     this.historyDetail = null;
     this.historyDetailError = '';
@@ -199,7 +214,12 @@ export class FarmerDiagnosis implements OnDestroy {
 
     const cropTypeId = this.scanForm.controls.cropTypeId.value;
     const submittedPreviews = [...this.previews];
+    const cropChanged = this.scanForm.controls.cropTypeId.valueChanges.pipe(
+      filter((nextCrop) => nextCrop !== cropTypeId),
+    );
+    this.clearCurrentResult();
     this.scanning = true;
+    this.changeDetectorRef.markForCheck();
     forkJoin(
       submittedPreviews.map((preview) => this.fileApi.upload(preview.file, 'DIAGNOSIS_IMAGE')),
     )
@@ -217,6 +237,8 @@ export class FarmerDiagnosis implements OnDestroy {
           return files.map((file) => file.id);
         }),
         switchMap((fileIds) => this.diagnosisApi.create({ cropTypeId, fileIds })),
+        takeUntil(cropChanged),
+        takeUntilDestroyed(this.destroyRef),
         finalize(() => {
           this.scanning = false;
           this.changeDetectorRef.markForCheck();
@@ -226,6 +248,7 @@ export class FarmerDiagnosis implements OnDestroy {
         next: (response) => {
           const result = unwrapApiResult<DiagnosisResult>(response);
           if (!result) {
+            this.clearCurrentResult();
             this.scanError = 'Máy chủ không trả về kết quả chẩn đoán hợp lệ.';
             return;
           }
@@ -235,12 +258,25 @@ export class FarmerDiagnosis implements OnDestroy {
           this.toast.success('Đã hoàn tất chẩn đoán ảnh cây trồng.');
         },
         error: (error) => {
-          this.scanError = apiErrorMessage(
-            error,
-            'Không thể hoàn tất chẩn đoán. Vui lòng thử lại.',
-          );
+          this.clearCurrentResult();
+          const code = apiErrorCode(error);
+          if (code === 'MODEL_NOT_AVAILABLE_FOR_CROP') {
+            this.scanError = 'Chưa hỗ trợ chẩn đoán cho loại cây trồng này. Bạn vẫn có thể xem lịch sử.';
+          } else if (code === 'SYS_MODEL_NOT_READY' || code === 'SYS_CATALOG_MAPPING_NOT_READY') {
+            this.scanError = 'Chẩn đoán cho loại cây trồng này tạm thời chưa sẵn sàng. Vui lòng thử lại sau.';
+          } else {
+            this.scanError = apiErrorMessage(error, 'Không thể hoàn tất chẩn đoán. Vui lòng thử lại.');
+          }
         },
       });
+  }
+
+  private clearCurrentResult(): void {
+    if (this.result && this.result.diagnosisId === this.recommendationSnapshot?.diagnosisId) {
+      this.recommendationSnapshot = null;
+    }
+    this.result = null;
+    this.resultPreviews.clear();
   }
 
   showDiseaseDetail(group: DiagnosisGroup): void {

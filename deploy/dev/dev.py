@@ -558,7 +558,7 @@ def smoke(cfg):
                     code, headers = response.status, response.headers
             except urllib.error.HTTPError as exc:
                 code, headers = exc.code, exc.headers
-            except urllib.error.URLError:
+            except (urllib.error.URLError, ConnectionResetError):
                 code, headers = 0, {}
             if code == expected:
                 if code == 302 and not headers.get('Location', '').startswith(cfg['keycloak_url'] + '/realms/' + cfg['realm'] + '/'):

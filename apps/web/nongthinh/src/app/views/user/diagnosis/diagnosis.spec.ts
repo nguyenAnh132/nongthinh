@@ -19,6 +19,7 @@ import { FarmerDiagnosis } from './diagnosis';
 describe('FarmerDiagnosis', () => {
   let createDiagnosis: ReturnType<typeof vi.fn>;
   let getFileContent: ReturnType<typeof vi.fn>;
+  let upload: ReturnType<typeof vi.fn>;
   let getHistory: ReturnType<typeof vi.fn>;
   let getPublishedDisease: ReturnType<typeof vi.fn>;
   let listActiveCropTypes: ReturnType<typeof vi.fn>;
@@ -26,6 +27,7 @@ describe('FarmerDiagnosis', () => {
 
   beforeEach(async () => {
     createDiagnosis = vi.fn(() => of({ result: diagnosisResult() }));
+    upload = vi.fn(() => of({ result: uploadedFile() }));
     getFileContent = vi.fn(() => of(new Blob(['image'], { type: 'image/png' })));
     getHistory = vi.fn(() =>
       of({ result: { history: historySummary(), snapshot: diagnosisResult() } }),
@@ -52,7 +54,7 @@ describe('FarmerDiagnosis', () => {
         {
           provide: FileApiService,
           useValue: {
-            upload: vi.fn(() => of({ result: uploadedFile() })),
+            upload,
             getContent: getFileContent,
           },
         },
@@ -190,6 +192,96 @@ describe('FarmerDiagnosis', () => {
     expect(
       fixture.nativeElement.querySelector('.result-panel .status-badge')?.textContent,
     ).toContain('Có dấu hiệu bệnh');
+  });
+
+  it('hides a previous diagnosis when a new scan fails and preserves its history', async () => {
+    const fixture = TestBed.createComponent(FarmerDiagnosis);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const component = fixture.componentInstance;
+    component.scanForm.controls.cropTypeId.setValue('crop-1');
+    const file = new File(['image'], 'rice.png', { type: 'image/png' });
+    component.previews = [{ file, url: 'blob:rice-preview' }];
+    component.scan();
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('.result-panel')).not.toBeNull();
+
+    const pending = new Subject<{ result: DiagnosisResult }>();
+    createDiagnosis.mockReturnValue(pending);
+    const form = fixture.nativeElement.querySelector('.scan-panel form') as HTMLFormElement;
+    form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.result-panel')).toBeNull();
+    pending.error({ status: 503, error: { code: 'MODEL_NOT_AVAILABLE_FOR_CROP', message: 'private details' } });
+    await fixture.whenStable();
+
+    expect(fixture.nativeElement.querySelector('.result-panel')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain('Chưa hỗ trợ chẩn đoán');
+    expect(fixture.nativeElement.textContent).not.toContain('private details');
+    expect(component.history.map((item) => item.id)).toEqual(['diagnosis-1']);
+    expect(component.previews[0]?.file).toBe(file);
+  });
+
+  it('ignores duplicate submits while a diagnosis request is still running', async () => {
+    const pending = new Subject<{ result: DiagnosisResult }>();
+    createDiagnosis.mockReturnValue(pending);
+    const fixture = TestBed.createComponent(FarmerDiagnosis);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const component = fixture.componentInstance;
+    component.scanForm.controls.cropTypeId.setValue('crop-1');
+    component.previews = [{ file: new File(['image'], 'rice.png', { type: 'image/png' }), url: 'blob:rice-preview' }];
+    component.scan();
+    component.scan();
+    fixture.detectChanges();
+    expect(upload).toHaveBeenCalledTimes(1);
+    expect(createDiagnosis).toHaveBeenCalledTimes(1);
+    expect(fixture.nativeElement.querySelector('select').disabled).toBe(true);
+    pending.error({ status: 503, error: { code: 'SYS_MODEL_NOT_READY' } });
+    await fixture.whenStable();
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain('tạm thời chưa sẵn sàng');
+    expect(fixture.nativeElement.querySelector('select').disabled).toBe(false);
+  });
+
+  it('does not leave a current diagnosis visible after crop selection changes', async () => {
+    const fixture = TestBed.createComponent(FarmerDiagnosis);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const component = fixture.componentInstance;
+    component.scanForm.controls.cropTypeId.setValue('crop-1');
+    component.previews = [{ file: new File(['image'], 'rice.png', { type: 'image/png' }), url: 'blob:rice-preview' }];
+    component.scan();
+    expect(component.result?.diagnosisId).toBe('diagnosis-1');
+    component.scanForm.controls.cropTypeId.setValue('crop-2');
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.result-panel')).toBeNull();
+    expect(component.history).toHaveLength(1);
+    expect(component.previews).toHaveLength(1);
+  });
+
+  it('ignores an old in-flight reply after changing crop and starting another scan', async () => {
+    const oldRequest = new Subject<{ result: DiagnosisResult }>();
+    const newRequest = new Subject<{ result: DiagnosisResult }>();
+    createDiagnosis.mockReturnValueOnce(oldRequest).mockReturnValueOnce(newRequest);
+    const fixture = TestBed.createComponent(FarmerDiagnosis);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const component = fixture.componentInstance;
+    component.scanForm.controls.cropTypeId.setValue('crop-1');
+    component.previews = [{ file: new File(['image'], 'rice.png', { type: 'image/png' }), url: 'blob:rice-preview' }];
+    component.scan();
+    component.scanForm.controls.cropTypeId.setValue('crop-2');
+    expect(component.scanning).toBe(false);
+    component.scan();
+    oldRequest.next({ result: diagnosisResult() });
+    oldRequest.complete();
+    expect(component.result).toBeNull();
+    expect(component.scanning).toBe(true);
+    expect(component.history).toHaveLength(0);
+    newRequest.next({ result: { ...diagnosisResult(), diagnosisId: 'diagnosis-2', cropTypeId: 'crop-2' } });
+    newRequest.complete();
+    expect(component.result?.diagnosisId).toBe('diagnosis-2');
+    expect(component.history.map((item) => item.id)).toEqual(['diagnosis-2']);
   });
 
   it('opens the selected history snapshot in a modal when its request completes', async () => {

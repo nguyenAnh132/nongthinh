@@ -2,6 +2,7 @@ package com.nongthinh.post_service.configuration;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -18,12 +19,14 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http,
                                            JwtBearerTokenResolver bearerTokenResolver,
-                                           JwtAuthenticationEntryPoint authenticationEntryPoint)
+                                           JwtAuthenticationEntryPoint authenticationEntryPoint,
+                                           Environment environment)
             throws Exception {
         http.cors(AbstractHttpConfigurer::disable)
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/actuator/health/**").permitAll()
+                        .requestMatchers(PrivatePrometheusScrape.matcher(environment)).permitAll()
                         .requestMatchers(HttpMethod.GET, "/post-types", "/post-topics",
                                 "/post-topics/trending").permitAll()
                         .requestMatchers(HttpMethod.GET, "/", "/feed", "/{id}",

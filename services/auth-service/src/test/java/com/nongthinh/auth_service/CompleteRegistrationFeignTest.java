@@ -13,6 +13,7 @@ import org.springframework.beans.factory.support.DefaultListableBeanFactory;
 import org.springframework.boot.http.converter.autoconfigure.ClientHttpMessageConvertersCustomizer;
 import org.springframework.cloud.openfeign.support.FeignHttpMessageConverters;
 import org.springframework.cloud.openfeign.support.HttpMessageConverterCustomizer;
+import org.springframework.cloud.openfeign.support.ResponseEntityDecoder;
 import org.springframework.cloud.openfeign.support.SpringDecoder;
 import org.springframework.cloud.openfeign.support.SpringEncoder;
 import org.springframework.cloud.openfeign.support.SpringMvcContract;
@@ -26,6 +27,44 @@ import feign.Response;
 import feign.Retryer;
 
 class CompleteRegistrationFeignTest {
+    @Test
+    void springFeignSendsEmailAsUsernameWhenCreatingAccount() throws Exception {
+        var json = new ObjectMapper();
+        var user = UUID.fromString("00000000-0000-0000-0000-000000000001");
+        var subject = "00000000-0000-0000-0000-000000000002";
+        var email = "farmer@example.test";
+        var beans = new DefaultListableBeanFactory();
+        beans.registerSingleton("converters", new FeignHttpMessageConverters(
+                beans.getBeanProvider(ClientHttpMessageConvertersCustomizer.class),
+                beans.getBeanProvider(HttpMessageConverterCustomizer.class)));
+        var converters = beans.getBeanProvider(FeignHttpMessageConverters.class);
+        try (var context = new GenericApplicationContext()) {
+            context.getEnvironment().getPropertySources().addFirst(
+                    new org.springframework.core.env.MapPropertySource("test", Map.of("keycloak.realm", "test-realm")));
+            context.refresh();
+            var contract = new SpringMvcContract();
+            contract.setResourceLoader(context);
+            var client = Feign.builder().contract(contract)
+                    .encoder(new SpringEncoder(converters)).decoder(new ResponseEntityDecoder(new SpringDecoder(converters)))
+                    .retryer(Retryer.NEVER_RETRY)
+                    .client((request, options) -> {
+                        assertEquals(Request.HttpMethod.POST, request.httpMethod());
+                        assertEquals("http://keycloak.test/admin/realms/test-realm/users", request.url());
+                        var body = json.readTree(request.body());
+                        assertEquals(email, body.path("username").asText());
+                        assertEquals(email, body.path("email").asText());
+                        assertEquals(user.toString(), body.path("attributes").path("nongthinh_id").path(0).asText());
+                        assertTrue(body.path("enabled").asBoolean());
+                        assertFalse(body.path("emailVerified").asBoolean(true));
+                        assertEquals("password", body.path("credentials").path(0).path("type").asText());
+                        return Response.builder().request(request).status(201)
+                                .headers(Map.of("Location", List.of(request.url() + "/" + subject))).build();
+                    }).target(KeycloakClient.class, "http://keycloak.test");
+            assertEquals(subject, new KeycloakIdpImpl(client, Instant::now)
+                    .createUser(user, email, "test-only-password", false, true, "Bearer test-token"));
+        }
+    }
+
     @Test
     void springFeignSendsSingleAttributesObjectAsJsonAndReadsUpdatedIdentity() throws Exception {
         var requests = new ArrayList<Request>();
@@ -44,7 +83,7 @@ class CompleteRegistrationFeignTest {
             var contract = new SpringMvcContract();
             contract.setResourceLoader(context);
             var client = Feign.builder().contract(contract)
-                    .encoder(new SpringEncoder(converters)).decoder(new SpringDecoder(converters))
+                    .encoder(new SpringEncoder(converters)).decoder(new ResponseEntityDecoder(new SpringDecoder(converters)))
                     .retryer(Retryer.NEVER_RETRY)
                     .client((request, options) -> {
                         requests.add(request);

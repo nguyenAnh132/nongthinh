@@ -78,6 +78,10 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
       {
+        path: 'observability',
+        loadComponent: () => import('./views/admin/observability/observability').then((m) => m.Observability),
+      },
+      {
         path: 'dashboard',
         loadComponent: () => import('./views/admin/dashboard/dashboard').then((m) => m.Dashboard),
       },

@@ -1,0 +1,30 @@
+<section class="observability" aria-labelledby="obs-title">
+  <header><div><p class="eyebrow">NÔNG THỊNH · VẬN HÀNH</p><h1 id="obs-title">Metrics & Tracing</h1>
+    <p>Dữ liệu riêng của Nông Thịnh. Không bao gồm dữ liệu BearAI.</p></div>
+    <button type="button" (click)="refresh()" [disabled]="loading()">{{ loading() ? 'Đang tải…' : 'Làm mới' }}</button></header>
+  @if (error()) { <p class="notice error" role="alert">{{ error() }}</p> }
+  @if (loading()) { <p role="status">Đang kiểm tra nguồn metrics và tracing…</p> }
+  @if (snapshot(); as data) {
+    <p class="timestamp">Lần kiểm tra: {{ data.checkedAt | date:'dd/MM/yyyy HH:mm:ss' }} · Bộ nhớ đệm tối đa 15 giây · Làm mới thủ công</p>
+    <div class="status-grid">
+      <article><h2>Metrics</h2><strong>{{ statusText(data.metricsStatus) }}</strong><p>Tốc độ và độ trễ trung bình trong 5 phút gần nhất.</p></article>
+      <article><h2>Tracing</h2><strong>{{ statusText(data.tracesStatus) }}</strong><p>Tối đa 20 trace mẫu trong 15 phút. Không phải tổng số request.</p></article>
+    </div>
+    <h2>Chỉ số dịch vụ</h2>
+    <p class="notice">Dấu — nghĩa là chưa có dữ liệu, không phải 0. Scrape chỉ phản ánh việc lấy metrics, không thay cho kiểm tra sức khỏe nghiệp vụ. Dịch vụ chưa được gắn công cụ đo có thể chưa có mẫu.</p>
+    <div class="table-scroll"><table><caption class="sr-only">Chỉ số hiện có theo từng dịch vụ</caption><thead><tr><th>Dịch vụ</th><th>Scrape</th><th>Request/giây</th><th>Lỗi 5xx/giây</th><th>Trung bình (ms)</th></tr></thead><tbody>
+      @for (row of data.services; track row.service) {
+        <tr><th scope="row">{{ row.service }}</th><td>{{ row.scrapeUp === null ? '—' : row.scrapeUp === 1 ? 'Lấy mẫu được' : 'Không lấy mẫu được' }}</td>
+        <td>{{ row.requestsPerSecond === null ? '—' : (row.requestsPerSecond | number:'1.0-3') }}</td>
+        <td>{{ row.errorsPerSecond === null ? '—' : (row.errorsPerSecond | number:'1.0-3') }}</td>
+        <td>{{ row.meanDurationMs === null ? '—' : (row.meanDurationMs | number:'1.0-2') }}</td></tr>
+      }
+    </tbody></table></div>
+    <h2>Trace mẫu gần đây</h2><p>Chỉ hiển thị mã trace, dịch vụ và thời gian. Không hiển thị payload, token, SQL hay thuộc tính người dùng.</p>
+    @if (data.traces.length) {
+      <div class="table-scroll"><table><caption class="sr-only">Các trace mẫu</caption><thead><tr><th>Trace ID</th><th>Dịch vụ gốc</th><th>Bắt đầu</th><th>Thời lượng (ms)</th></tr></thead><tbody>
+      @for (trace of data.traces; track trace.traceId) { <tr><td><code>{{ trace.traceId }}</code></td><td>{{ trace.service }}</td><td>{{ trace.startedAt | date:'HH:mm:ss' }}</td><td>{{ trace.durationMs | number:'1.0-2' }}</td></tr> }
+      </tbody></table></div>
+    } @else { <p class="notice">{{ statusText(data.tracesStatus) }}. Chưa thể kết luận tracing đã hoạt động nếu chưa nhận được trace thực tế.</p> }
+  }
+</section>

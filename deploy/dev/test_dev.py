@@ -111,5 +111,58 @@ class DevTests(unittest.TestCase):
         self.assertEqual(settings['bind'], '127.0.0.1')
 
 
+class SmokeResetTests(unittest.TestCase):
+    def test_reset_retries_then_verifies_all_endpoints(self):
+        from unittest.mock import MagicMock
+        import urllib.error
+
+        def response():
+            fixture = MagicMock()
+            fixture.__enter__.return_value.status = 200
+            fixture.__enter__.return_value.headers = {}
+            return fixture
+
+        opener = MagicMock()
+        opener.open.side_effect = [
+            ConnectionResetError('frontend restarting'), response(), response(),
+            urllib.error.HTTPError('login', 302, 'Found', {'Location': 'https://auth.test/realms/dev/auth'}, None),
+            urllib.error.HTTPError('profile', 401, 'Unauthorized', {}, None), response(),
+        ]
+        running = {'State': {'Status': 'running', 'OOMKilled': False}, 'RestartCount': 0}
+        with (
+            patch.object(dev.urllib.request, 'build_opener', return_value=opener),
+            patch.object(dev.time, 'sleep') as sleep,
+            patch.object(dev.time, 'monotonic', return_value=0),
+            patch.object(dev, 'dc', return_value='cid'),
+            patch.object(dev, 'inspect', return_value=running),
+        ):
+            dev.smoke({'port': 8080, 'keycloak_url': 'https://auth.test', 'realm': 'dev'})
+        sleep.assert_called_once_with(2)
+        paths = [item.args[0].split(':8080', 1)[1] for item in opener.open.call_args_list]
+        self.assertEqual(paths, ['/', '/', '/healthz', '/api/v1/auth/oauth2/authorization/keycloak',
+                                 '/api/v1/profile/farmer-profiles/me', '/api/v1/posts/post-topics'])
+
+    def test_repeated_resets_expire(self):
+        from unittest.mock import MagicMock
+
+        now = [0]
+        opener = MagicMock()
+        opener.open.side_effect = ConnectionResetError('frontend restarting')
+
+        def sleep(seconds):
+            now[0] += seconds
+
+        with (
+            patch.object(dev.urllib.request, 'build_opener', return_value=opener),
+            patch.object(dev.time, 'monotonic', side_effect=lambda: now[0]),
+            patch.object(dev.time, 'sleep', side_effect=sleep),
+            patch.object(dev, 'dc') as dc,
+        ):
+            with self.assertRaisesRegex(RuntimeError, 'expected 200, got 0'):
+                dev.smoke({'port': 8080, 'keycloak_url': 'https://auth.test', 'realm': 'dev'})
+        self.assertEqual(opener.open.call_count, 24)
+        dc.assert_not_called()
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,62 @@
+{
+  "format": "nongthinh.initial-posts",
+  "version": 1,
+  "sourceCommit": "b878e67bc6ba14f3f9e438cd47ed190b976a3145",
+  "target": "original-nongthinh",
+  "endpoint": "POST /api/v1/posts",
+  "mode": "PREPARED_ONLY",
+  "records": [
+    {
+      "seedKey": "nt-guide-20261220-anh-ro-bai-hoi",
+      "contentSha256": "17b818b1c84a2445b2741669be500d0f8bc998e9fe7befb4020502bf7df97c32",
+      "request": {
+        "postTypeId": null,
+        "topicId": null,
+        "content": "[Nội dung mẫu] Chụp ảnh rõ để người khác hiểu câu hỏi của bạn\n\nMột ảnh rõ và vài dòng mô tả cụ thể giúp cuộc trao đổi bớt mất thời gian. Trước khi gửi ảnh cây trồng hoặc vật dụng lên cộng đồng, bạn có thể kiểm tra nhanh những điểm sau.\n\n1. Lau ống kính, giữ điện thoại ổn định và chạm vào vùng cần lấy nét. Ưu tiên ánh sáng tự nhiên đều; tránh để bóng của người chụp che phần muốn hỏi.\n\n2. Chụp một ảnh tổng thể để người xem có bối cảnh, rồi thêm ảnh cận cảnh của chi tiết cần trao đổi. Đừng chỉ dùng ảnh đã phóng quá lớn, nhòe hoặc mất phần chính.\n\n3. Kiểm tra ảnh ngay trên điện thoại. Chi tiết quan trọng có rõ không? Màu sắc có bị bộ lọc làm thay đổi không? Nếu cần chụp lại, hãy làm trước khi rời vị trí.\n\n4. Viết điều bạn đã quan sát được: đối tượng trong ảnh là gì, chụp khi nào và bạn muốn hỏi điều gì. Nếu chưa biết nguyên nhân, cứ nói rõ là chưa biết; đừng biến phỏng đoán thành kết luận.\n\n5. Xem kỹ thông tin vô tình lọt vào ảnh. Che số điện thoại, giấy tờ, biển số hoặc khuôn mặt người khác khi không cần chia sẻ. Không đăng địa chỉ nhà hay vị trí chính xác chỉ để hỏi một chi tiết.\n\nẢnh là cách bổ sung thông tin, không tự xác nhận được một chẩn đoán. Bài này chỉ hướng dẫn cách chuẩn bị ảnh và mô tả, không hướng dẫn điều trị hay sử dụng thuốc.\n\nTrước khi đăng, thử đọc lại bài như một người chưa biết câu chuyện: họ đã đủ thông tin để hiểu câu hỏi của bạn chưa?",
+        "locationText": null,
+        "visibility": "PUBLIC",
+        "status": "DRAFT",
+        "cropTypeIds": []
+      }
+    },
+    {
+      "seedKey": "nt-guide-20261220-tin-dung-cu-ro-rang",
+      "contentSha256": "07b86bf0650cf4f1037198654c845503f7e992ab0bfb55406a5e992fd7e8717f",
+      "request": {
+        "postTypeId": null,
+        "topicId": null,
+        "content": "[Nội dung mẫu] Một tin giới thiệu dụng cụ rõ ràng cần những gì?\n\nNgười đọc thường muốn biết ngay: đây là vật gì, tình trạng thực tế ra sao và cần trao đổi thêm điều gì. Một tin rõ ràng không cần nhiều lời quảng cáo, nhưng cần thông tin nhất quán.\n\nBắt đầu bằng tên dễ hiểu. Ví dụ “Khay nhựa đựng dụng cụ, đã qua sử dụng” rõ hơn “Hàng tốt, giá hấp dẫn”. Đây chỉ là ví dụ cách viết, không phải một sản phẩm đang được chào bán.\n\nTrong phần mô tả, bạn có thể nêu:\n• Tên và mục đích sử dụng thông thường của vật dụng.\n• Kích thước hoặc thông số đã kiểm tra được. Nếu chỉ ước lượng, ghi rõ là ước lượng.\n• Tình trạng mới/cũ và những chỗ trầy, nứt hoặc thiếu phụ kiện.\n• Những món được giao kèm; tách rõ vật chỉ xuất hiện để minh họa.\n• Khu vực có thể xem hàng, không cần công khai địa chỉ nhà chi tiết.\n\nẢnh nên cho thấy toàn bộ vật dụng và các điểm cần lưu ý. Nếu dùng ảnh minh họa thay vì ảnh món hàng thực tế, hãy nói rõ để người đọc không nhầm. Không dùng ảnh hoặc tên thương hiệu để ngụ ý có bảo hành hay ủy quyền khi chưa có căn cứ.\n\nChỉ ghi giá, số lượng và thời gian giao khi bạn đã xác nhận. Nếu chưa chốt, nêu rõ “cần trao đổi thêm”; không tự thêm con số cho tin trông đầy đủ.\n\nKhi tình trạng hoặc thông tin thay đổi, cập nhật bài viết để người đọc không dựa vào bản cũ. Một mô tả trung thực, có giới hạn rõ ràng thường hữu ích hơn lời hứa “phù hợp mọi nhu cầu”.",
+        "locationText": null,
+        "visibility": "PUBLIC",
+        "status": "DRAFT",
+        "cropTypeIds": []
+      }
+    },
+    {
+      "seedKey": "nt-guide-20261220-ban-giao-dung-cu",
+      "contentSha256": "1cad08dc3e1f0819231e95a9117a96589fc0e49a9f1028086329837501c556e3",
+      "request": {
+        "postTypeId": null,
+        "topicId": null,
+        "content": "[Nội dung mẫu] Chuẩn bị buổi xem và bàn giao dụng cụ\n\nMột buổi bàn giao dễ theo dõi bắt đầu từ việc hai bên cùng hiểu mình sẽ kiểm tra và nhận những gì. Danh sách dưới đây dùng cho việc trao đổi dụng cụ thông thường, không thay thế hướng dẫn của nhà sản xuất.\n\nTrước khi gặp\n• Nhắc lại tên vật dụng, số lượng và phụ kiện dự kiến giao kèm.\n• Thống nhất thời gian, địa điểm phù hợp; ưu tiên nơi thuận tiện, có người qua lại.\n• Ghi ra các câu hỏi còn thiếu, chẳng hạn kích thước thực tế hoặc bộ phận bị hỏng.\n• Không gửi mã OTP, mật khẩu hay ảnh giấy tờ không cần thiết cho người giao dịch.\n\nKhi xem dụng cụ\n• Đối chiếu món hàng thực tế với ảnh và mô tả.\n• Quan sát những vị trí đã được thông báo là trầy, nứt hoặc thiếu.\n• Kiểm đủ các món đi kèm trước khi đóng gói.\n• Nếu cần vận hành thử, chỉ thực hiện trong điều kiện an toàn và đúng tài liệu của thiết bị. Chưa rõ cách dùng thì dừng lại và hỏi người có chuyên môn, không tự thử cho xong.\n\nTrước khi kết thúc\n• Cùng xác nhận những điểm đã thống nhất, kể cả phần chưa giải quyết.\n• Lưu thông tin trao đổi cần thiết ở nơi riêng tư. Nếu chụp ảnh bàn giao, xin sự đồng ý của người xuất hiện trong ảnh.\n• Khi có điểm khác mô tả hoặc bị thúc ép thanh toán quá nhanh, tạm dừng để làm rõ thay vì quyết định vội.\n\nNội dung này là checklist giao tiếp và kiểm tra thông tin, không phải cam kết bảo đảm giao dịch của Nông Thịnh. Không có dụng cụ hay người bán cụ thể nào được quảng cáo trong bài.",
+        "locationText": null,
+        "visibility": "PUBLIC",
+        "status": "DRAFT",
+        "cropTypeIds": []
+      }
+    },
+    {
+      "seedKey": "nt-guide-20261220-mo-ta-khu-dat",
+      "contentSha256": "62564f8cc046af36499250e71568d1e6c2ea82d616dfe4646d2df54722e83399",
+      "request": {
+        "postTypeId": null,
+        "topicId": null,
+        "content": "[Nội dung mẫu] Chuẩn bị thông tin trước khi viết bài giới thiệu khu đất\n\nMột bài giới thiệu khu đất nên giúp người đọc biết điều gì đã được kiểm tra và điều gì còn cần xác nhận. Đừng điền những thông tin chưa biết chỉ để bài trông đầy đủ.\n\nBạn có thể chuẩn bị một ghi chú gồm các mục:\n• Khu vực ở mức xã/phường hoặc địa danh phù hợp, không công khai chi tiết riêng tư không cần thiết.\n• Diện tích và nguồn của con số đó. Phân biệt số trên giấy tờ, số đo thực tế và số ước lượng.\n• Đặc điểm đang quan sát được, chẳng hạn lối tiếp cận và hiện trạng bề mặt.\n• Thời điểm chụp ảnh; nếu ảnh cũ, nói rõ hiện trạng có thể đã thay đổi.\n• Những thông tin bạn chưa kiểm tra và cần trao đổi trực tiếp.\n\nẢnh tổng thể giúp người đọc hiểu bối cảnh. Có thể bổ sung ảnh lối vào hoặc chi tiết liên quan, nhưng không để giấy tờ, số định danh hay thông tin của người khác lọt vào ảnh. Nếu dùng sơ đồ tự vẽ, ghi rõ đó chỉ là hình minh họa, không phải bản đo đạc.\n\nTránh biến nhận xét thành lời bảo đảm: “dễ tiếp cận” cần được mô tả bằng điều đã quan sát, còn các khẳng định về quyền sử dụng, quy hoạch hoặc điều kiện chuyển nhượng cần được kiểm tra qua nguồn có thẩm quyền. Khi chưa xác minh, hãy ghi “chưa xác minh”.\n\nBài này chỉ giúp sắp xếp thông tin cho rõ ràng. Đây không phải thông báo chào bán/cho thuê, tư vấn pháp lý hay xác nhận tình trạng pháp lý của bất kỳ khu đất nào. Không có địa chỉ, giá hoặc diện tích giao dịch thực tế trong ví dụ này.",
+        "locationText": null,
+        "visibility": "PUBLIC",
+        "status": "DRAFT",
+        "cropTypeIds": []
+      }
+    }
+  ]
+}

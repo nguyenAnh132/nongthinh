@@ -15,6 +15,7 @@ import time
 import urllib.parse
 
 import dev
+import cv_telemetry
 
 PROJECT = 'nongthinh-cv'
 DOMAIN = 'nongthinh.click'
@@ -85,6 +86,16 @@ def compose_config(cfg, state):
                 svc['environment'][key] = {'REDIS_HOST': 'redis', 'REDIS_PASSWORD': '',
                                            'SPRING_DATA_REDIS_DATABASE': '0'}[key]
     result['services']['auth-service']['environment']['KEYCLOAK_CLIENT_ID'] = CLIENT
+    result['services']['auth-service']['environment']['NONGTHINH_OIDC_ENCODED'] = 'true'
+    for name, svc in result['services'].items():
+        env = svc.get('environment', {})
+        if env.get('KEYCLOAK_ISSUER_URI') == ISSUER:
+            # JVM startup includes native memory outside the heap.
+            minimum_mib = 576 if name == 'brand-service' else (448 if name == 'auth-service' else 384)
+            svc['mem_limit'] = f"{max(minimum_mib, int(svc['mem_limit'].removesuffix('m')))}m"
+            env['SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWKSETURI'] = (
+                ISSUER + '/protocol/openid-connect/certs'
+            )
     result['services']['redis'] = {
         'image': 'redis:7-alpine', 'mem_limit': '128m', 'restart': 'unless-stopped',
         'command': ['redis-server', '--appendonly', 'yes', '--maxmemory', '80mb', '--maxmemory-policy', 'noeviction'],
@@ -97,7 +108,11 @@ def compose_config(cfg, state):
     result['volumes'] = {v: {'labels': {'nongthinh.owner': state['owner']}}
                          for v in ['files', 'kafka', 'mail', 'redis']}
     result['networks'] = {'default': {'labels': {'nongthinh.owner': state['owner']}}}
-    return result
+    configured = cv_telemetry.enable(result, STATE)
+    if configured is not result:
+        for instrumented in ("api-gateway", "post-service"):
+            configured["services"][instrumented]["mem_limit"] = "576m"
+    return configured
 
 
 def guard_resources(state):

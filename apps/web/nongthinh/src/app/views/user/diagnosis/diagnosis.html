@@ -38,7 +38,7 @@
               <span>Loại cây trồng <b>*</b></span>
               <select
                 formControlName="cropTypeId"
-                [disabled]="loadingCrops || scanning || !cropTypes.length"
+                [attr.disabled]="loadingCrops || scanning || !cropTypes.length ? '' : null"
               >
                 <option value="" disabled>Chọn loại cây trồng</option>
                 @for (crop of cropTypes; track crop.id) {
@@ -103,7 +103,7 @@
             }
 
             @if (scanError) {
-              <div class="inline-state inline-state--error">{{ scanError }}</div>
+              <div class="inline-state inline-state--error" role="alert">{{ scanError }}</div>
             }
 
             <button

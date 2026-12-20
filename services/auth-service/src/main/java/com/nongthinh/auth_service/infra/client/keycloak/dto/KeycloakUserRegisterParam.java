@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class KeycloakUserRegisterParam {
+    private String username;
     private String email;
     private boolean enabled;
     private boolean emailVerified;

@@ -6,7 +6,7 @@
 <!-- ══════ NAVBAR ══════ -->
 <nav class="navbar" id="navbar">
   <div class="container">
-    <a class="nav-logo" href="#">
+    <a class="nav-logo" href="#hero">
       <span class="nav-logo-icon">
         <img src="images/nongthinh_logo.png" alt="Nông Thịnh Logo"
           style="width: 100%; height: 100%; object-fit: contain;" />
@@ -17,7 +17,7 @@
     <div class="nav-links" id="nav-links">
       <a href="#hero">Trang chủ</a>
       <a href="#benefits">Dịch vụ</a>
-      <a href="#expert-advice">Chuyên gia</a>
+      <a href="#expert-advice">Gợi ý canh tác</a>
       <a href="#projects">Dự án</a>
       <a href="#why-us">Về chúng tôi</a>
     </div>
@@ -27,7 +27,7 @@
       <button class="btn btn-primary" id="btn-register" routerLink="/register">Đăng ký</button>
     </div>
 
-    <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Menu" (click)="toggleMobileMenu()">
+    <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Menu" aria-controls="mobile-menu" [attr.aria-expanded]="mobileMenuOpen" (click)="toggleMobileMenu()">
       <span></span>
       <span></span>
       <span></span>
@@ -38,7 +38,7 @@
   <div class="mobile-menu" id="mobile-menu" [class.open]="mobileMenuOpen">
     <a href="#hero" (click)="closeMobileMenu()">Trang chủ</a>
     <a href="#benefits" (click)="closeMobileMenu()">Dịch vụ</a>
-    <a href="#expert-advice" (click)="closeMobileMenu()">Chuyên gia</a>
+    <a href="#expert-advice" (click)="closeMobileMenu()">Gợi ý canh tác</a>
     <a href="#projects" (click)="closeMobileMenu()">Dự án</a>
     <a href="#why-us" (click)="closeMobileMenu()">Về chúng tôi</a>
     <button class="btn btn-outline"
@@ -52,7 +52,7 @@
 <!-- ══════ HERO SECTION ══════ -->
 <section class="hero section-reveal" id="hero">
   <div class="hero-bg">
-    <video autoplay muted loop playsinline class="hero-bg-img">
+    <video autoplay muted loop playsinline class="hero-bg-img" poster="images/rural-vietnam.png">
       <source src="videos/videolua.mp4" type="video/mp4" />
     </video>
     <div class="hero-bg-overlay"></div>
@@ -93,17 +93,13 @@
     </h1>
 
     <p class="hero-subtitle">
-      Nông Thịnh kết nối nông dân với trí tuệ nhân tạo chẩn đoán bệnh lá lúa,
-      đặt lịch phun thuốc, mua bán đất nông nghiệp và tối ưu hóa năng suất canh tác.
+      Nông Thịnh là không gian để bà con trao đổi kinh nghiệm canh tác,
+      tìm hiểu sản phẩm và tiếp cận công cụ hỗ trợ nhận diện dấu hiệu trên lá lúa.
     </p>
 
     <div class="hero-actions">
-      <button class="btn btn-accent btn-lg" id="btn-explore">
-        Khám phá ngay
-      </button>
-      <button class="btn btn-hero-outline btn-lg" id="btn-download">
-        Tải ứng dụng
-      </button>
+      <a class="btn btn-accent btn-lg" id="btn-explore" href="#benefits">Khám phá ngay</a>
+      <a class="btn btn-hero-outline btn-lg" id="btn-web-register" routerLink="/register">Đăng ký trên web</a>
     </div>
 
   </div>
@@ -120,8 +116,7 @@
     <div class="section-header">
       <h2 class="section-title">Giải pháp <span class="text-green">toàn diện</span> cho nông dân</h2>
       <p class="section-desc">
-        Nông Thịnh cung cấp đầy đủ công cụ giúp nông dân quản lý mùa vụ hiệu quả,
-        từ AI phân tích bệnh lúa đến giao dịch đất nông nghiệp.
+        Tìm hiểu các công cụ và hướng phát triển dành cho bà con nông dân.
       </p>
     </div>
 
@@ -133,7 +128,6 @@
         </div>
         <h3>{{ benefit.title }}</h3>
         <p>{{ benefit.desc }}</p>
-        <a href="#" class="benefit-link">Tìm hiểu thêm →</a>
       </div>
       }
     </div>
@@ -147,7 +141,7 @@
   <div class="container">
     <div class="section-header">
       <h2 class="section-title section-title--light">
-        Hơn <span class="text-accent-light">10.000 nông dân</span> đã tin tưởng sử dụng Nông Thịnh
+        <span class="text-accent-light">Thông tin cho bà con</span> trên website Nông Thịnh
       </h2>
     </div>
     <div class="stats-grid">
@@ -155,7 +149,7 @@
       <div class="stat-card stat-card--glass">
         <div class="stat-icon">{{ stat.icon }}</div>
         <div class="stat-number">
-          <span class="count-num" [attr.data-target]="stat.value">0</span>{{ stat.suffix }}
+          {{ stat.title }}
         </div>
         <div class="stat-label">{{ stat.label }}</div>
       </div>
@@ -168,9 +162,9 @@
 <section class="section expert-advice section-reveal" id="expert-advice">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Lời khuyên từ <span class="text-green">chuyên gia hàng đầu</span></h2>
+      <h2 class="section-title">Gợi ý <span class="text-green">chuẩn bị thông tin</span></h2>
       <p class="section-desc">
-        Đội ngũ chuyên gia nông nghiệp dày dặn kinh nghiệm luôn sẵn sàng đồng hành cùng bà con.
+        Một vài bước ghi nhận thông tin trước khi trao đổi về tình trạng cây trồng.
       </p>
     </div>
 
@@ -202,9 +196,9 @@
 <section class="section projects section-reveal" id="projects">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Dự án <span class="text-green">nông nghiệp công nghệ cao</span></h2>
+      <h2 class="section-title">Hướng ứng dụng <span class="text-green">công nghệ nông nghiệp</span></h2>
       <p class="section-desc">
-        Các dự án đột phá kết hợp công nghệ hiện đại với truyền thống canh tác Việt Nam.
+        Tìm hiểu cách công nghệ có thể hỗ trợ công việc trên đồng ruộng.
       </p>
     </div>
 
@@ -225,7 +219,6 @@
         </div>
         <h3>{{ project.title }}</h3>
         <p>{{ project.desc }}</p>
-        <a href="#" class="btn btn-green">Xem chi tiết →</a>
       </div>
     </div>
     }
@@ -236,9 +229,9 @@
 <section class="section testimonials section-reveal" id="testimonials">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Nông dân <span class="text-green">nói gì về chúng tôi</span></h2>
+      <h2 class="section-title">Cách <span class="text-green">khám phá Nông Thịnh</span></h2>
       <p class="section-desc">
-        Hàng nghìn nông dân đã trải nghiệm và tin tưởng Nông Thịnh.
+        Một số gợi ý để bắt đầu sử dụng website.
       </p>
     </div>
 
@@ -260,11 +253,6 @@
           </div>
           <div class="testimonial-body">
             <p>{{ testimonial.content }}</p>
-            <div class="testimonial-stars">
-              @for (star of [1,2,3,4,5]; track star) {
-              <span class="star" [class.star--filled]="star <= testimonial.rating">★</span>
-              }
-            </div>
           </div>
         </div>
         }
@@ -273,7 +261,8 @@
 
     <div class="testimonials-dots">
       @for (testimonial of testimonials; track testimonial.name; let i = $index) {
-      <button class="testimonial-dot" [class.active]="i === activeTestimonial" (click)="goToTestimonial(i)"></button>
+      <button class="testimonial-dot" type="button" [class.active]="i === activeTestimonial"
+        [attr.aria-label]="testimonial.name" (click)="goToTestimonial(i)"></button>
       }
     </div>
   </div>
@@ -283,18 +272,16 @@
 <section class="section pesticides section-reveal" id="pesticides">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title">Top thuốc <span class="text-green">bảo vệ thực vật</span> được tin dùng</h2>
+      <h2 class="section-title">Tham khảo <span class="text-green">sản phẩm nông nghiệp</span></h2>
       <p class="section-desc">
-        Những sản phẩm thuốc BVTV chất lượng cao, được hàng nghìn nông dân tin tưởng sử dụng.
+        Thông tin minh họa, không phải bảng xếp hạng hoặc khuyến nghị sử dụng sản phẩm.
       </p>
+      <p class="section-desc"><a href="/demo-catalog/index.html" style="color: inherit; text-decoration: underline;">Xem danh mục demo</a></p>
     </div>
 
     <div class="pesticides-grid">
       @for (product of pesticides; track product.name) {
       <div class="pesticide-card">
-        @if (product.badge) {
-        <span class="pesticide-card-badge">{{ product.badge }}</span>
-        }
         <div class="pesticide-card-visual" [style.background]="product.bgGradient">
           <div class="pesticide-card-icon">{{ product.icon }}</div>
         </div>
@@ -302,15 +289,6 @@
           <h3>{{ product.name }}</h3>
           <div class="pesticide-card-brand">{{ product.brand }}</div>
           <p class="pesticide-card-desc">{{ product.desc }}</p>
-          <div class="pesticide-rating">
-            <div class="pesticide-rating-bar">
-              <div class="rating-fill" [style.width.%]="0" [attr.data-rating]="product.rating"></div>
-            </div>
-            <span class="pesticide-rating-value">{{ product.rating }}%</span>
-          </div>
-          <div class="pesticide-trust">
-            Được tin dùng bởi <strong>{{ product.users }}</strong> nông dân
-          </div>
         </div>
       </div>
       }
@@ -326,8 +304,7 @@
         Nông Thịnh — <span class="text-accent-light">Đồng hành cùng nông dân</span>
       </h2>
       <p class="section-desc section-desc--light">
-        Chúng tôi không chỉ là nền tảng công nghệ, mà còn là người bạn đồng hành
-        đáng tin cậy của hàng nghìn nông dân Việt Nam.
+        Một nơi để tìm hiểu thông tin và chia sẻ kinh nghiệm trồng trọt.
       </p>
     </div>
 
@@ -348,9 +325,9 @@
   <div class="container">
     <div class="cta-content">
       <h2>Sẵn sàng nâng tầm canh tác?</h2>
-      <p>Đăng ký miễn phí ngay hôm nay và trải nghiệm nền tảng nông nghiệp thông minh hàng đầu Việt Nam.</p>
+      <p>Tạo tài khoản để khám phá các tính năng trên website.</p>
       <div class="cta-actions">
-        <button class="btn btn-accent btn-lg">Tham gia ngay</button>
+        <a class="btn btn-accent btn-lg" routerLink="/register">Tham gia ngay</a>
       </div>
     </div>
   </div>
@@ -362,7 +339,7 @@
     <div class="footer-grid">
       <!-- Brand -->
       <div class="footer-col">
-        <a class="nav-logo footer-logo" href="#">
+        <a class="nav-logo footer-logo" href="#hero">
           <span class="nav-logo-icon">
             <img src="images/nongthinh_logo.png" alt="Nông Thịnh Logo"
               style="width: 100%; height: 100%; object-fit: contain;" />
@@ -370,40 +347,17 @@
           <span class="nav-logo-text">Nông Thịnh</span>
         </a>
         <p class="footer-brand-desc">
-          Nền tảng nông nghiệp thông minh hàng đầu Việt Nam, kết nối nông dân với công nghệ
-          AI tiên tiến để nâng cao năng suất và chất lượng canh tác.
+          Nền tảng để bà con tìm hiểu thông tin nông nghiệp và chia sẻ kinh nghiệm canh tác.
         </p>
-        <div class="footer-socials">
-          <a class="footer-social" href="#" aria-label="Facebook">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12c0-5.523-4.477-10-10-10z" />
-            </svg>
-          </a>
-          <a class="footer-social" href="#" aria-label="Phone">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" />
-            </svg>
-          </a>
-          <a class="footer-social" href="#" aria-label="Email">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path
-                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-            </svg>
-          </a>
-        </div>
       </div>
 
       <!-- Quick Links -->
       <div class="footer-col">
         <h4>Liên kết nhanh</h4>
         <div class="footer-links">
-          <a href="#">Trang chủ</a>
-          <a href="#">Về chúng tôi</a>
-          <a href="#">Liên hệ</a>
-          <a href="#">Điều khoản sử dụng</a>
-          <a href="#">Chính sách bảo mật</a>
+          <a href="#hero">Trang chủ</a>
+          <a href="#why-us">Về chúng tôi</a>
+          <a href="#footer-contact">Liên hệ</a>
         </div>
       </div>
 
@@ -411,15 +365,13 @@
       <div class="footer-col">
         <h4>Dịch vụ</h4>
         <div class="footer-links">
-          <a href="#">Tư vấn cây trồng</a>
-          <a href="#">Đặt lịch phun thuốc</a>
-          <a href="#">AI phân tích bệnh lúa</a>
-          <a href="#">Mua bán đất nông nghiệp</a>
-          <a href="#">Công cụ cân lúa</a>
+          <a href="#benefits">Công cụ và dịch vụ</a>
+          <a href="#expert-advice">Gợi ý canh tác</a>
+          <a href="/demo-catalog/index.html">Danh mục demo</a>
         </div>
       </div>
 
-      <div class="footer-col">
+      <div class="footer-col" id="footer-contact">
         <h4>Liên hệ</h4>
         <div class="footer-contact-item">
           <span class="footer-contact-icon"></span>
@@ -435,11 +387,6 @@
     <div class="footer-bottom">
       <div class="footer-copyright">
         © 2026 Nông Thịnh. Bảo lưu mọi quyền.
-      </div>
-      <div class="footer-bottom-links">
-        <a href="#">Điều khoản</a>
-        <a href="#">Bảo mật</a>
-        <a href="#">Sitemap</a>
       </div>
     </div>
   </div>

@@ -180,6 +180,12 @@
           </a>
         }
 
+        <a routerLink="/admin/observability" routerLinkActive="active" class="admin-nav-link"
+          aria-label="Metrics & Tracing" [attr.title]="isCollapsed() ? 'Metrics & Tracing' : null">
+          <span class="nav-icon nav-icon-mask" style="--nav-icon-url: url('/icons/dashboard/system-logs.svg')"></span>
+          @if (!isCollapsed()) { <span>Metrics & Tracing</span> }
+        </a>
+
         @if (hasPermission('incident:manage')) {
           <a
             routerLink="/admin/logs"

@@ -104,7 +104,9 @@ public class KeycloakIdpImpl implements KeycloakIdp {
 
         long start = System.currentTimeMillis();
 
+        // The form identity is email; Keycloak also requires its username field.
         KeycloakUserRegisterParam request = new KeycloakUserRegisterParam(
+                email,
                 email,
                 enabled,
                 false,
