@@ -11,6 +11,7 @@ describe('Diagnosis route access', () => {
         provide: AuthService,
         useValue: {
           ensureMeLoaded: () => of(true),
+          registrationRequired: () => false,
           hasAnyRole: (allowed: string[]) => allowed.includes(role),
           hasRole: (expected: string) => expected === role,
           adminHomePath: () => '/admin/dashboard',
