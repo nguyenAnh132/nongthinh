@@ -9,6 +9,7 @@ public final class PermissionConstant {
 
     public static final String BRAND_APPROVE = "brand:approve";
     public static final String BRAND_VERIFY = "brand:verify";
+    public static final String TICKET_MANAGE = "ticket:manage";
     public static final String USER_READ = "user:read";
     public static final String CONTENT_MODERATE = "content:moderate";
     public static final String SYSTEM_CONFIG_READ = "system:config:read";
@@ -23,6 +24,7 @@ public final class PermissionConstant {
     public static final Set<String> OPERATION_PERMISSIONS = Set.of(
             BRAND_APPROVE,
             BRAND_VERIFY,
+            TICKET_MANAGE,
             USER_READ,
             CONTENT_MODERATE
     );
@@ -30,6 +32,7 @@ public final class PermissionConstant {
     public static final Set<String> SUPER_ADMIN_PERMISSIONS = Set.of(
             BRAND_APPROVE,
             BRAND_VERIFY,
+            TICKET_MANAGE,
             USER_READ,
             CONTENT_MODERATE,
             SYSTEM_CONFIG_READ,
